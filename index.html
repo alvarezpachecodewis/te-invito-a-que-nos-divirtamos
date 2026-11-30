@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050508">
+  <meta name="description" content="Una invitación cinematográfica de Dewis para Helen. Avengers: Doomsday.">
+  <title>Te invito a que nos divirtamos</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Te invito a que nos divirtamos">
+  <meta property="og:description" content="Helen, tienes un mensaje de Dewis. Avengers: Doomsday · 20 de diciembre de 2026 · 6:30 PM · Royal Films.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Te invito a que nos divirtamos">
+  <meta name="twitter:description" content="Helen, tienes un mensaje de Dewis. Avengers: Doomsday · 20 de diciembre de 2026 · 6:30 PM · Royal Films.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <section class="screen screen--intro active" id="screen-intro" data-screen="0">
+      <div class="screen__inner intro-layout">
+        <div class="intro-meta">
+          <span>STARK INDUSTRIES // SECURE CHANNEL</span>
+          <span>PARA: HELEN · DE: DEWIS</span>
+        </div>
+
+        <div class="intro-core" aria-hidden="true">
+          <div class="arc-ring arc-ring--one"></div>
+          <div class="arc-ring arc-ring--two"></div>
+          <div class="arc-ring arc-ring--three"></div>
+          <div class="arc-core"></div>
+        </div>
+
+        <p class="intro-kicker">TRANSMISIÓN CIFRADA</p>
+        <h1 class="intro-title">AVENGERS:<br><span>DOOMSDAY</span></h1>
+        <p class="intro-copy">Helen, hay un mensaje esperando en este canal.</p>
+
+        <button class="btn btn--primary btn--start pulse-soft" id="startBtn" type="button">
+          <span class="btn__icon">◈</span>
+          INICIAR TRANSMISIÓN DE DEWIS
+        </button>
+
+        <p class="intro-note">Activa la voz, el zumbido del reactor y la cuenta atrás.</p>
+      </div>
+    </section>
+
+    <section class="screen screen--hud" id="screen-hud" data-screen="1" aria-hidden="true" inert>
+      <div class="visor" aria-hidden="true">
+        <div class="visor__brow"></div>
+        <div class="visor__chin"></div>
+        <i class="hud-corner hud-corner--tl"></i>
+        <i class="hud-corner hud-corner--tr"></i>
+        <i class="hud-corner hud-corner--bl"></i>
+        <i class="hud-corner hud-corner--br"></i>
+      </div>
+
+      <div class="radar" aria-hidden="true">
+        <div class="radar__sweep"></div>
+        <div class="radar__ring radar__ring--a"></div>
+        <div class="radar__ring radar__ring--b"></div>
+        <div class="radar__core"></div>
+      </div>
+
+      <div class="screen__inner hud-layout">
+        <header class="hud-topbar">
+          <div class="reactor-readout">
+            <span class="reactor-readout__dot"></span>
+            ARC REACTOR <strong id="reactorLevel">100%</strong>
+          </div>
+          <button class="audio-toggle" id="audioToggle" type="button" aria-label="Silenciar audio" aria-pressed="false">
+            <span id="audioIcon">◉</span>
+            <span id="audioLabel">AUDIO ON</span>
+          </button>
+        </header>
+
+        <div class="incoming-tag">
+          <span class="incoming-tag__line"></span>
+          TRANSMISIÓN ENTRANTE — DEWIS
+        </div>
+
+        <div class="hud-message">
+          <p class="hud-message__eyebrow">ANÁLISIS DE ESCENARIOS // 14.000.216</p>
+          <h1 class="hud-title">TIENES UN MENSAJE<br>DE <span>DEWIS</span></h1>
+          <div class="message-box">
+            <span class="message-box__quote" aria-hidden="true">“</span>
+            <p class="typed-text" id="typedText" aria-live="polite"></p><span class="type-cursor" id="typeCursor" aria-hidden="true">▋</span>
+          </div>
+          <button class="btn btn--primary btn--continue hidden" id="continueBtn" type="button">
+            CONTINUAR <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <footer class="hud-footer">
+          <span>CANAL 02 · CIFRADO ACTIVO</span>
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </footer>
+      </div>
+    </section>
+
+    <section class="screen screen--decision" id="screen-decision" data-screen="2" aria-hidden="true" inert>
+      <div class="cinematic-overlay" id="cinematicOverlay" aria-hidden="true">
+        <p>UNA CITA. UNA PELÍCULA.<br><span>TÚ Y YO.</span></p>
+      </div>
+
+      <div class="portal-stage" aria-hidden="true">
+        <div class="portal" id="portal">
+          <div class="portal__ring portal__ring--outer"></div>
+          <div class="portal__ring portal__ring--mid"></div>
+          <div class="portal__ring portal__ring--inner"></div>
+          <div class="portal__sparks" id="portalSparks"></div>
+          <div class="portal__emblem">STARK<br><span>INDUSTRIES</span></div>
+        </div>
+      </div>
+
+      <div class="screen__inner decision-layout">
+        <div class="days-badge">FALTAN <strong id="daysCount">0</strong> DÍAS</div>
+        <p class="decision-kicker">SOLICITUD DE ASISTENCIA // DOOMSDAY PROTOCOL</p>
+        <h1 class="decision-title">¿Quieres ir a ver<br><span>Avengers: Doomsday</span><br>conmigo, Helen?</h1>
+        <p class="decision-subtitle">Domingo 20 de diciembre • 6:30 PM • Royal Films</p>
+
+        <div class="decision-actions" id="decisionActions">
+          <button class="btn btn--primary btn--yes" id="yesBtn" type="button">SÍ, QUIERO <span aria-hidden="true">🍿</span></button>
+          <button class="btn btn--ghost btn--no" id="noBtn" type="button">NO</button>
+          <div class="no-particle-field" id="noParticles" aria-hidden="true"></div>
+        </div>
+
+        <p class="decision-hint" id="decisionHint">El sistema solo acepta una respuesta correcta.</p>
+      </div>
+    </section>
+
+    <section class="screen screen--ticket" id="screen-ticket" data-screen="3" aria-hidden="true" inert>
+      <div class="ticket-portal-flash" id="ticketPortalFlash" aria-hidden="true">
+        <div class="ticket-portal-flash__ring"></div>
+        <div class="ticket-portal-flash__ring ticket-portal-flash__ring--b"></div>
+      </div>
+
+      <div class="screen__inner ticket-layout">
+        <div class="ticket-topline">
+          <span>BOLETO EMITIDO</span>
+          <span>#DOOM-2012</span>
+        </div>
+
+        <div class="ticket-stage">
+          <article class="ticket-card" id="ticketCard" role="button" tabindex="0" aria-label="Girar boleto para ver las reglas especiales">
+            <div class="ticket-face ticket-face--front">
+              <header class="ticket-head">
+                <span>STARK CINEMA PASS • ADMIT TWO</span>
+                <button class="flip-icon no-capture" id="flipBtn" type="button" aria-label="Girar boleto">↻</button>
+              </header>
+
+              <div class="ticket-banner">
+                <svg class="doom-emblem" viewBox="0 0 100 120" aria-hidden="true">
+                  <path d="M50 6C30 6 21 19 21 39v33c0 16 12 29 29 39 17-10 29-23 29-39V39C79 19 70 6 50 6Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                  <path d="M33 31 50 16l17 15-5 32H38l-5-32Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <path d="M31 72h38M38 84h24M44 96h12" stroke="currentColor" stroke-width="2.5"/>
+                </svg>
+                <p class="ticket-banner__kicker">EL MULTIVERSO SE DETIENE AQUÍ</p>
+                <h2>AVENGERS:<br><span>DOOMSDAY</span></h2>
+                <p class="ticket-banner__date">DOM 20 DIC 2026 · 6:30 PM</p>
+              </div>
+
+              <dl class="ticket-data">
+                <div><dt>INVITADA</dt><dd>HELEN</dd></div>
+                <div><dt>INVITA</dt><dd>DEWIS</dd></div>
+                <div><dt>FECHA</dt><dd>DOM 20 DIC 2026</dd></div>
+                <div><dt>HORA</dt><dd>6:30 PM</dd></div>
+                <div><dt>CINE</dt><dd>ROYAL FILMS</dd></div>
+                <div><dt>SALA</dt><dd>SALA 2</dd></div>
+                <div class="ticket-data__wide"><dt>ASIENTOS</dt><dd>H9 Y H8</dd></div>
+              </dl>
+
+              <div class="barcode-area">
+                <div class="barcode" aria-hidden="true"></div>
+                <span>ID #DOOM-2012</span>
+              </div>
+
+              <footer class="ticket-foot">
+                <button class="rules-btn no-capture" id="rulesBtn" type="button">↻ Ver reglas especiales</button>
+                <span>EMITIDO POR DEWIS</span>
+              </footer>
+
+              <div class="confirm-stamp" id="confirmStamp" aria-hidden="true">¡CONFIRMADO!</div>
+            </div>
+
+            <div class="ticket-face ticket-face--back">
+              <header class="ticket-head">
+                <span>REGLAS DE ACCESO // HELEN</span>
+                <button class="flip-icon no-capture" id="flipBackBtn" type="button" aria-label="Volver al frente del boleto">↺</button>
+              </header>
+              <div class="rules-content">
+                <p class="rules-content__eyebrow">CONDICIONES DE LA MISIÓN</p>
+                <h2>ENTRADA ESPECIAL<br>PARA <span>HELEN</span></h2>
+                <ol>
+                  <li>Válido exclusivamente para mi persona especial (Helen).</li>
+                  <li>Incluye palomitas grandes, bebida y los mejores asientos (H9 y H8).</li>
+                  <li>Prohibido cancelar, llegar tarde o decir que no.</li>
+                  <li>No incluye derecho a reembolso (se paga con buena compañía).</li>
+                </ol>
+                <div class="rules-seal">STARK CINEMA // DOOM PROTOCOL</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stub-area" id="stubArea">
+          <p class="stub-hint"><span aria-hidden="true">✂</span> DESLIZA EL TALÓN HACIA ABAJO PARA CONFIRMAR</p>
+          <div class="ticket-stub" id="ticketStub" role="button" tabindex="0" aria-label="Desliza hacia abajo para confirmar el boleto">
+            <div class="ticket-stub__grip" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="ticket-stub__info">
+              <strong>CONFIRMACIÓN HELEN</strong>
+              <span>TICKET #DOOM-2012</span>
+            </div>
+            <span class="ticket-stub__arrow" aria-hidden="true">↓</span>
+          </div>
+          <div class="stub-particle-field" id="stubParticles" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--final" id="screen-final" data-screen="4" aria-hidden="true" inert>
+      <div class="final-aura" aria-hidden="true"></div>
+      <div class="screen__inner final-layout">
+        <div class="validated-stub">
+          <span class="validated-stub__icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>TICKET #DOOM-2012</strong>
+            <span>• VALIDADO</span>
+          </div>
+          <span class="validated-stub__shine" aria-hidden="true"></span>
+        </div>
+
+        <p class="final-kicker">MISIÓN COMPLETADA // 100%</p>
+        <h1 class="final-title">¡Dewis ya sabe que dijiste que sí, Helen! <span aria-hidden="true">💚</span></h1>
+        <p class="final-copy">Palomitas grandes, asientos H9 y H8, y cero excusas aceptadas.</p>
+
+        <div class="countdown" id="countdown" aria-label="Cuenta regresiva hasta la función">
+          <div class="countdown__box"><strong id="countDays">000</strong><span>DÍAS</span></div>
+          <div class="countdown__box"><strong id="countHours">00</strong><span>HORAS</span></div>
+          <div class="countdown__box"><strong id="countMinutes">00</strong><span>MINUTOS</span></div>
+          <div class="countdown__box"><strong id="countSeconds">00</strong><span>SEGUNDOS</span></div>
+        </div>
+
+        <p class="countdown-target">DOMINGO 20 DE DICIEMBRE · 6:30 PM · ROYAL FILMS</p>
+
+        <div class="final-actions">
+          <button class="btn btn--primary btn--action" id="downloadBtn" type="button"><span aria-hidden="true">🎟️</span> Descargar boleto para imprimir</button>
+          <a class="btn btn--whatsapp btn--action" id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💬</span> Responderle a Dewis por WhatsApp</a>
+          <button class="btn btn--emerald btn--action" id="calendarBtn" type="button"><span aria-hidden="true">📅</span> Agendar la función en calendario</button>
+        </div>
+
+        <p class="final-foot">DEWIS → HELEN · AVENGERS: DOOMSDAY</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">Esta experiencia necesita JavaScript activado.</div>
+  </noscript>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
